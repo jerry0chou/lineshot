@@ -2,8 +2,9 @@
   "name": "lineshot",
   "displayName": "LineShot",
   "description": "Copy selected lines as @filename:start-end to the clipboard",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "publisher": "local",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -33,8 +34,8 @@
     "keybindings": [
       {
         "command": "lineshot.copyLineReference",
-        "key": "ctrl+shift+l",
-        "mac": "cmd+shift+l",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
         "when": "editorTextFocus && editorHasSelection"
       }
     ]
@@ -43,7 +44,7 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "package": "npm version minor --no-git-tag-version && vsce package --allow-missing-repository"
+    "package": "npm version minor --no-git-tag-version && vsce package --allow-missing-repository --no-rewrite-relative-links"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
