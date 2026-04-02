@@ -1,0 +1,54 @@
+{
+  "name": "lineshot",
+  "displayName": "LineShot",
+  "description": "Copy selected lines as @filename:start-end to the clipboard",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:lineshot.copyLineReference"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lineshot.copyLineReference",
+        "title": "Copy Line Reference (@file:lines)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "lineshot.copyLineReference",
+          "when": "editorTextFocus && editorHasSelection",
+          "group": "9_cutcopypaste@5"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "lineshot.copyLineReference",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm version minor --no-git-tag-version && vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.0",
+    "typescript": "^5.5.0"
+  }
+}
